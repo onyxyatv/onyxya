@@ -47,7 +47,7 @@ const DeleteUserDialog = (props: { userId: number }) => {
           <AlertDialogCancel>
             Cancel
           </AlertDialogCancel>
-          <AlertDialogAction onClick={() => confirmDeleteUser()} className="bg-red-300 hover:bg-red-500">
+          <AlertDialogAction onClick={() => confirmDeleteUser()} className="bg-red-400 hover:bg-red-600">
             Confirm deletion
           </AlertDialogAction>
         </div>
