@@ -167,7 +167,7 @@ export class UserService {
     if (userId) {
       const user: User = await this.usersRepository.findOne({
         where: { id: userId },
-        relations: ['role', 'role.permissions', 'permissions'],
+        relations: { role: { permissions: true }, permissions: true },
       });
 
       user.permissions.forEach((userPerm) => (userPerm['isUser'] = true));
@@ -176,7 +176,7 @@ export class UserService {
 
       const allPermissions: Array<Permission> =
         await this.permissionsRepository.find({
-          relations: ['roles'],
+          relations: { roles: true },
         });
       const ownedPermsNames = finalPermissions.map((perm) => perm.name);
       allPermissions.forEach((permission) => {
@@ -202,7 +202,7 @@ export class UserService {
     if (userId) {
       const user: User = await this.usersRepository.findOne({
         where: { id: userId },
-        relations: ['role', 'role.permissions', 'permissions'],
+        relations: { role: { permissions: true }, permissions: true },
       });
       if (user) {
         user.permissions.forEach((userPerm) => (userPerm['isUser'] = true));
@@ -226,7 +226,7 @@ export class UserService {
     if (user && user.id) {
       const fullUser = await this.usersRepository.findOne({
         where: { id: user.id },
-        relations: ['role', 'permissions', 'role.permissions'],
+        relations: { role: { permissions: true }, permissions: true },
       });
       let userPermissions = [];
       if (userPermissions !== undefined)

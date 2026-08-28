@@ -118,7 +118,7 @@ export class PlaylistsService {
         mediasPlaylist: { media: { id: true }, id: true },
       },
       relations: query.withMedias
-        ? ['mediasPlaylist', 'mediasPlaylist.media']
+        ? { mediasPlaylist: { media: true } }
         : null,
     });
     return playlists;
@@ -157,7 +157,7 @@ export class PlaylistsService {
     });
     const playlist: Playlist = await this.playlistsRepository.findOne({
       where: { id: addMediaPlaylist.playlistId },
-      relations: ['mediasPlaylist', 'mediasPlaylist.media'],
+      relations: { mediasPlaylist: { media: true } },
     });
 
     if (playlist && music) {

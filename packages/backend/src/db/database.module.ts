@@ -14,7 +14,7 @@ import { MediaChapter } from 'src/models/media-chapter.model';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
-      type: 'sqlite',
+      type: 'better-sqlite3',
       database: 'onyxya.sqlite',
       entities: [
         User,

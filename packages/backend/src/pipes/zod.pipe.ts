@@ -9,7 +9,7 @@ export class ZodValidationPipe implements PipeTransform {
     try {
       const parsedValue: any = this.schema.parse(value);
       return parsedValue;
-    } catch (error) {
+    } catch (error: any) {
       const err = error.errors[0].message.split(' ');
       if (err.length === 1) err.push(err[0]); // if the message is only one word, we shift it so we don't lose it
       if (error.errors[0].path.length > 0) err[0] = error.errors[0].path[0];

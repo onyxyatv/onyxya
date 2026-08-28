@@ -79,7 +79,7 @@ export class PermissionsService implements OnModuleInit {
       const queryRunner: QueryRunner =
         this.rolesRepository.manager.connection.createQueryRunner();
       const rolesPermissionsDb: Array<Role> = await this.rolesRepository.find({
-        relations: ['permissions'],
+        relations: { permissions: true },
       });
       const rolesPermissionsConfig: any = rolesPermissions;
 
@@ -134,7 +134,7 @@ export class PermissionsService implements OnModuleInit {
     if (roleName !== undefined) {
       const role: Role = await this.rolesRepository.findOne({
         where: { name: roleName },
-        relations: ['permissions'],
+        relations: { permissions: true },
       });
 
       if (role !== null) {

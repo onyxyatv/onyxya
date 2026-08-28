@@ -107,7 +107,7 @@ export class MediaController {
    */
   @Get('getFile/:fileId')
   async getFile(@Req() req: Request, @Res() res: Response): Promise<object> {
-    const fileId: number = Number.parseInt(req.params.fileId);
+    const fileId: number = Number.parseInt(req.params.fileId as string);
     const data: { statusCode: number; file: string } =
       await this.mediaService.getFileById(fileId);
     return res.status(data.statusCode).json({ file: data.file });
@@ -131,7 +131,7 @@ export class MediaController {
     @Res() res: Response,
   ): Promise<object> {
     const userId: number = req['user'].id;
-    const mediaType: string = req.params.mediaType;
+    const mediaType: string = req.params.mediaType as string;
     const data: object = await this.mediaService.getMediasByCategories(
       userId,
       mediaType,
@@ -205,7 +205,7 @@ export class MediaController {
     @Req() req: Request,
     @Res() res: Response,
   ): Promise<object> {
-    const mediaId: number = Number.parseInt(req.params.mediaId);
+    const mediaId: number = Number.parseInt(req.params.mediaId as string);
     const data: CustomError | CustomResponse =
       await this.mediaService.deleteMediaStreamFiles(mediaId);
     return res.status(data.statusCode).json(data);
