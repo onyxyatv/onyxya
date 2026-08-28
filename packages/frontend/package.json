@@ -60,11 +60,10 @@
     "@typescript-eslint/eslint-plugin": "^7.1.0",
     "@typescript-eslint/parser": "^7.1.0",
     "@vitejs/plugin-react": "^6.1.0",
-    "autoprefixer": "^10.4.19",
     "eslint": "^8.55.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.4.0",
-    "postcss": "^8.4.38",
+    "shadcn": "^4.19.0",
     "typescript": "^6.0.3",
     "vite": "^8.2.2"
   }

@@ -212,7 +212,7 @@ const MusicPlayer = () => {
                     onPause={() => handleOnPause}
                     autoPlay={true}
                     //onVolumeChange={handleVolumeChanged}defaultLayoutIcons
-                    className="m-2 max-w-screen-lg"
+                    className="m-2 max-w-(--breakpoint-lg)"
                     src={musicVideo}
                   >
                     <MediaProvider />

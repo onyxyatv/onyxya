@@ -15,6 +15,7 @@ services:
       - ./package.json:/home/node/package.json
       - ./package-lock.json:/home/node/package-lock.json
       - ./node_modules:/home/node/node_modules
+      - ./.git:/home/node/.git
 #      - your-music-path:/home/node/media/music
 #      - your-movies-path:/home/node/media/movies
 #      - your-series-path:/home/node/media/series

@@ -1,22 +1,22 @@
-import Home from "@/pages/Home";
-import Login from "@/pages/Login";
-import React from "react";
-import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
-import MusicPlayer from "./components/music/musicPlayer";
-import { Toaster } from "./components/ui/toaster";
-import Media from "./pages/Media";
-import Movie from "./pages/movie/Movie";
-import PlayMovie from "./pages/movie/PlayMovie";
-import Music from "./pages/music/Music";
-import MyPlaylist from "./pages/music/MyPlaylist";
-import Series from "./pages/Series";
-import EditUser from "./pages/settings/EditUser";
-import Settings from "./pages/settings/Settings";
-import Unauthorized from "./pages/Unauthorized";
-import { AuthProvider } from "./utils/AuthContext";
-import { MusicPlayerProvider } from "./utils/MusicPlayerContext";
-import Profile from "./pages/Profile";
-import ProtectedRoute from "./utils/ProtectedRoute";
+import Home from '@/pages/Home';
+import Login from '@/pages/Login';
+import React from 'react';
+import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import MusicPlayer from './components/music/musicPlayer';
+import { Toaster } from './components/ui/toaster';
+import Media from './pages/Media';
+import Movie from './pages/movie/Movie';
+import PlayMovie from './pages/movie/PlayMovie';
+import Music from './pages/music/Music';
+import MyPlaylist from './pages/music/MyPlaylist';
+import Series from './pages/Series';
+import EditUser from './pages/settings/EditUser';
+import Settings from './pages/settings/Settings';
+import Unauthorized from './pages/Unauthorized';
+import { AuthProvider } from './utils/AuthContext';
+import { MusicPlayerProvider } from './utils/MusicPlayerContext';
+import Profile from './pages/Profile';
+import ProtectedRoute from './utils/ProtectedRoute';
 
 const App: React.FC = () => {
   return (

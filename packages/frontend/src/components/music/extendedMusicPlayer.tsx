@@ -90,7 +90,7 @@ const ExtendedMusicPlayer = (props: ExtendedMplayerProps) => {
             onPause={() => handleOnPause}
             autoPlay={true}
             onVolumeChange={handleVolumeChanged}
-            className="m-2 max-w-screen-lg" src={musicVideo}
+            className="m-2 max-w-(--breakpoint-lg)" src={musicVideo}
           >
             <MediaProvider />
             <DefaultAudioLayout colorScheme="dark" icons={defaultLayoutIcons} smallLayoutWhen={true} />

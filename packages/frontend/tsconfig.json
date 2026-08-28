@@ -7,7 +7,7 @@
     "skipLibCheck": true,
 
     /* Tailwind CSS */
-    "baseUrl": ".",
+    "rootDir": ".",
     "paths": {
       "@common/*": ["../common/*"],
       "@/*": ["./src/*"]

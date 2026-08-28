@@ -55,7 +55,7 @@ const MoviePlayer = (props: MoviePlayerProps) => {
             type: "video/mp4",
           }}
           viewType="video"
-          className="m-2 max-w-screen-lg"
+          className="m-2 max-w-(--breakpoint-lg)"
         >
           <MediaProvider />
           <DefaultVideoLayout colorScheme="dark" icons={defaultLayoutIcons} />
