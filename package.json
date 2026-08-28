@@ -1,11 +1,23 @@
 {
+  "name": "onyxyatv",
   "private": true,
   "workspaces": [
     "packages/frontend",
     "packages/backend",
     "packages/common"
   ],
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
-    "file-type": "^19.0.0"
+    "file-type": "^22.0.2"
+  },
+  "allowScripts": {
+    "@nestjs/core@10.4.22": true,
+    "@parcel/watcher@2.6.0": true,
+    "unrs-resolver@1.12.2": true,
+    "sqlite3@6.0.1": true,
+    "@scarf/scarf": false,
+    "better-sqlite3@12.11.1": true
   }
 }

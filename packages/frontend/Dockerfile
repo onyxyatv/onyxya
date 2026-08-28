@@ -1,15 +1,17 @@
-FROM node:20.14-alpine3.20 as build
+FROM node:22-alpine as build
 
 WORKDIR /build
 COPY --chown=node:node ./package.json /build/package.json
+COPY --chown=node:node ./package-lock.json /build/package-lock.json
 RUN mkdir /build/packages
 
 RUN chown -R node:node /build
 
 COPY --chown=node:node ./packages/frontend /build/packages/frontend
 COPY --chown=node:node ./packages/common /build/packages/common
+COPY --chown=node:node ./packages/backend/package.json /build/packages/backend/package.json
 
-RUN npm install
+RUN npm ci -w @onyxyatv/frontend -w @onyxyatv/common --include-workspace-root
 
 RUN cd /build/packages/frontend && npm run build
 

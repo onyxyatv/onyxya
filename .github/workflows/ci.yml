@@ -14,15 +14,16 @@ jobs:
     name: Lint and Test React App
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
+          cache: "npm"
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Run ESLint
         run: npm -w @onyxyatv/frontend run lint
@@ -35,15 +36,16 @@ jobs:
     name: Lint and Test NestJS App
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
+          cache: "npm"
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Run ESLint
         run: npm -w @onyxyatv/backend run lint
@@ -59,13 +61,13 @@ jobs:
     name: Validate Docker Setup
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v1
+        uses: docker/setup-buildx-action@v3
 
       - name: Build Docker images
-        run: docker-compose -f compose.prod.yml build
+        run: docker compose -f compose.prod.yml build
 
       - name: Run Docker Compose
-        run: docker-compose -f compose.prod.yml up -d
+        run: docker compose -f compose.prod.yml up -d

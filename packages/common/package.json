@@ -3,6 +3,6 @@
     "name": "@onyxyatv/common",
     "version": "0.1.0",
     "dependencies": {
-        "zod": "^3.23.8"
+        "zod": "^3.25.76"
     }
 }
